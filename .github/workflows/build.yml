@@ -27,6 +27,9 @@ jobs:
           sed -i "s|^const MODEL[[:space:]]*=.*|const MODEL = 'gemini-4-hydrogen';|" src/services/GeminiService.js
           sed -i "s|maxOutputTokens: 400|maxOutputTokens: 2000|" src/services/GeminiService.js
           sed -i "s|YOUR_GNEWS_API_KEY|${GNEWS_KEY}|" src/services/NewsService.js
+      - name: Remove unused libraries
+        run: |
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));for(const d of ['react-native-gesture-handler','react-native-reanimated','react-native-screens','react-native-foreground-service'])delete p.dependencies[d];p.dependencies['react-native-safe-area-context']='4.8.2';p.dependencies['@react-native-async-storage/async-storage']='1.21.0';fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
       - run: npm install
       - name: Bundle JS
         run: |
