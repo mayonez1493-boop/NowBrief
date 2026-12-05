@@ -32,6 +32,14 @@ jobs:
         run: |
           mkdir -p android/app/src/main/assets
           npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res
+      - name: Fix settings.gradle
+        run: |
+          cat > android/settings.gradle <<'EOF'
+          rootProject.name = 'NowBrief'
+          apply from: file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesSettingsGradle(settings)
+          include ':app'
+          includeBuild('../node_modules/@react-native/gradle-plugin')
+          EOF
       - name: Create debug keystore
         run: keytool -genkey -v -keystore android/app/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Build APK
