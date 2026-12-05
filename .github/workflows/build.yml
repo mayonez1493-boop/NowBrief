@@ -30,6 +30,9 @@ jobs:
       - name: Use bundled JS instead of dev server
         run: |
           sed -i "s|return BuildConfig.DEBUG;|return false;|" android/app/src/main/java/com/nowbrief/MainApplication.java
+      - name: Fix missing app icon
+        run: |
+          sed -i "s|@mipmap/ic_launcher_round|@drawable/ic_nowbrief|g; s|@mipmap/ic_launcher|@drawable/ic_nowbrief|g" android/app/src/main/AndroidManifest.xml
       - name: Remove unused libraries
         run: |
           node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));for(const d of ['react-native-gesture-handler','react-native-reanimated','react-native-screens','react-native-foreground-service'])delete p.dependencies[d];p.dependencies['react-native-safe-area-context']='4.8.2';p.dependencies['@react-native-async-storage/async-storage']='1.21.0';fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
