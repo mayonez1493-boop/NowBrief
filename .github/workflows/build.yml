@@ -27,9 +27,10 @@ jobs:
           sed -i "s|^const MODEL[[:space:]]*=.*|const MODEL = 'gemini-4-hydrogen';|" src/services/GeminiService.js
           sed -i "s|maxOutputTokens: 400|maxOutputTokens: 2000|" src/services/GeminiService.js
           sed -i "s|YOUR_GNEWS_API_KEY|${GNEWS_KEY}|" src/services/NewsService.js
-      - name: Use bundled JS instead of dev server
+      - name: Fix MainApplication
         run: |
           sed -i "s|return BuildConfig.DEBUG;|return false;|" android/app/src/main/java/com/nowbrief/MainApplication.java
+          sed -i "s|protected Boolean isNewArchEnabled()|protected boolean isNewArchEnabled()|" android/app/src/main/java/com/nowbrief/MainApplication.java
       - name: Fix missing app icon
         run: |
           sed -i "s|@mipmap/ic_launcher_round|@drawable/ic_nowbrief|g; s|@mipmap/ic_launcher|@drawable/ic_nowbrief|g" android/app/src/main/AndroidManifest.xml
